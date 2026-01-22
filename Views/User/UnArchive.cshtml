@@ -1,0 +1,43 @@
+﻿@model IEnumerable<Message>
+@{
+
+    if (User.IsInRole("Admin"))
+    {
+        Layout = "~/Views/Layouts/_AdminLayout.cshtml";
+    }
+    else if (User.IsInRole("employee"))
+    {
+        Layout = "~/Views/Layouts/_EmployeeLayout.cshtml";
+    }
+    else
+    {
+        Layout = "~/Views/Layouts/_ManagerLayout.cshtml";
+    }
+}
+<h2>Unarchived Messages</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>From</th>
+            <th>To</th>
+            <th>Subject</th>
+            <th>Date Sent</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var message in Model)
+        {
+            <tr>
+                <td>@message.SenderEmail</td>
+                <td>@message.RecipientEmail</td>
+                <td>@message.Subject</td>
+                <td>@message.SentDate.ToString("MM/dd/yyyy hh:mm tt")</td>
+                <td>
+                    <a asp-action="Archive" asp-route-Id="@message.Id">Archive</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

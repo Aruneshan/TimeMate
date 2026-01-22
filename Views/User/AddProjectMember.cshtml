@@ -1,0 +1,34 @@
+﻿@model TimeMate.ViewModels.ProjectAssignmentViewModel
+
+@{
+    ViewData["Title"] = "AddProjectMember";
+    Layout = "~/Views/Layouts/_ManagerLayout.cshtml";
+}
+
+<div class="col-md-12">
+    <div class="">
+        <div class="card shadow mb-4 border-left-primary shadow h-100 py-2">
+        
+            <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                <h6 class="m-0 font-weight-bold text-primary">Add Member</h6>
+            </div>
+    
+            <div class="card-body">
+                <div class="col-md-6">
+                    <form asp-action="AddProjectMember">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        @Html.ValidationMessage("CustomError", new { @class = "text-danger" })
+                        <div class="form-group">
+                            <label asp-for="searchEmail" class="control-label"></label>
+                            <input asp-for="searchEmail" class="form-control" />
+                            <span asp-validation-for="searchEmail" class="text-danger"></span>
+                        </div>
+                        <div class="form-group">
+                            <input type="submit" value="Create" class="btn btn-success float-right" />
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

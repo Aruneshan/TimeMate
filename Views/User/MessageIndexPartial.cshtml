@@ -1,0 +1,48 @@
+﻿@model IEnumerable<Message>
+
+@foreach (var message in Model)
+{
+    <tr>
+        <td>
+            @if (!message.IsRead)
+            {
+                <b>@Html.DisplayFor(modelItem => message.Subject)</b>
+            }
+            else
+            {
+                @Html.DisplayFor(modelItem => message.Subject)
+            }
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => message.SentDate)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => message.RecipientEmail)
+        </td>
+        <td>
+            @if (message.IsRead)
+            {
+                <span class="text-success">Yes</span>
+            }
+            else
+            {
+                <span class="text-warning">No</span>
+            }
+    </td>
+    <td>
+        @if (message.IsArchived)
+        {
+            <span class="text-muted">Yes</span>
+        }
+        else
+        {
+            <span class="text-warning">No</span>
+        }
+    </td>
+    <td>
+        <a asp-action="MessageDetails" asp-route-Id="@message.Id">Details</a> |
+            <a asp-action="MessageEdit" asp-route-Id="@message.Id">Edit</a> |
+            <a asp-action="MessageDelete" asp-route-Id="@message.Id">Delete</a>
+    </td>
+</tr>
+}

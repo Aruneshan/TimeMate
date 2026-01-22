@@ -1,0 +1,68 @@
+﻿@model TimeMate.Models.LeaveRequest
+
+@{
+    ViewData["Title"] = "Details";
+}
+@{
+
+    if (User.IsInRole("Admin"))
+    {
+        Layout = "~/Views/Layouts/_AdminLayout.cshtml";
+    }
+    else if (User.IsInRole("employee"))
+    {
+        Layout = "~/Views/Layouts/_EmployeeLayout.cshtml";
+    }
+    else
+    {
+        Layout = "~/Views/Layouts/_ManagerLayout.cshtml";
+    }
+}
+<div class="card">
+    <div class="card-body">
+        <h4 class="card-title">LeaveRequest</h4>
+        <hr />
+        <dl class="row">
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.employee)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.employee.Id)
+            </dd>
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.startDate)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.startDate)
+            </dd>
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.endDate)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.endDate)
+            </dd>
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.Reason)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.Reason)
+            </dd>
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.status)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.status)
+            </dd>
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.CompensatoryDate)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.CompensatoryDate)
+            </dd>
+        </dl>
+    </div>
+    <div class="card-footer">
+        <a asp-action="Edit" asp-route-Id="@Model?.Id">Edit</a> |
+        <a asp-action="Index">Back to List</a>
+    </div>
+</div>
